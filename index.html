@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immersive SVG Animation</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: url('https://storage.googleapis.com/glide-prod.appspot.com/uploads-v2/n9Cajf1I8WqZMCAGFAN3/pub/d0PZFYM7tMSEPzwWCK63.png') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    #animationWrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, calc(-50% - 5px));
+      width: 140%;
+      max-width: 1080px;
+      height: auto;
+      will-change: transform;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="animationWrapper">
+    <img src="https://raw.githubusercontent.com/KendraFierce/13/8579cc7345282c20f7f9edaa2cc65222937c3049/Untitled%20design%20(1).svg" alt="SVG Animation">
+  </div>
+
+  <script>
+    const wrapper = document.getElementById('animationWrapper');
+
+    // Parallax effect based on mouse movement
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      wrapper.style.transform = `translate(-50%, calc(-50% - 5px)) rotateY(${x}deg) rotateX(${-y}deg)`;
+    });
+
+    // Device tilt for mobile
+    window.addEventListener('deviceorientation', (event) => {
+      const x = event.gamma / 10;
+      const y = event.beta / 10;
+      wrapper.style.transform = `translate(-50%, calc(-50% - 5px)) rotateY(${x}deg) rotateX(${-y}deg)`;
+    });
+  </script>
+</body>
+</html>
